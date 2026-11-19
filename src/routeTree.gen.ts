@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as InquireRouteImport } from './routes/inquire'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SimulatorRouteImport } from './routes/simulator'
 import { Route as StagingRouteImport } from './routes/staging'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as GardenIdRouteImport } from './routes/garden.$id'
@@ -39,6 +40,11 @@ const InquireRoute = InquireRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimulatorRoute = SimulatorRouteImport.update({
+  id: '/simulator',
+  path: '/simulator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StagingRoute = StagingRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/inquire': typeof InquireRoute
   '/services': typeof ServicesRouteWithChildren
+  '/simulator': typeof SimulatorRoute
   '/staging': typeof StagingRoute
   '/studio': typeof StudioRoute
   '/garden/$id': typeof GardenIdRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/inquire': typeof InquireRoute
+  '/simulator': typeof SimulatorRoute
   '/staging': typeof StagingRoute
   '/studio': typeof StudioRoute
   '/garden/$id': typeof GardenIdRoute
@@ -108,6 +116,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/inquire': typeof InquireRoute
   '/services': typeof ServicesRouteWithChildren
+  '/simulator': typeof SimulatorRoute
   '/staging': typeof StagingRoute
   '/studio': typeof StudioRoute
   '/garden/$id': typeof GardenIdRoute
@@ -123,6 +132,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/inquire'
     | '/services'
+    | '/simulator'
     | '/staging'
     | '/studio'
     | '/garden/$id'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/inquire'
+    | '/simulator'
     | '/staging'
     | '/studio'
     | '/garden/$id'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/inquire'
     | '/services'
+    | '/simulator'
     | '/staging'
     | '/studio'
     | '/garden/$id'
@@ -162,6 +174,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   InquireRoute: typeof InquireRoute
   ServicesRoute: typeof ServicesRouteWithChildren
+  SimulatorRoute: typeof SimulatorRoute
   StagingRoute: typeof StagingRoute
   StudioRoute: typeof StudioRoute
   GardenIdRoute: typeof GardenIdRoute
@@ -197,6 +210,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulator': {
+      id: '/simulator'
+      path: '/simulator'
+      fullPath: '/simulator'
+      preLoaderRoute: typeof SimulatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/staging': {
@@ -270,6 +290,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   InquireRoute: InquireRoute,
   ServicesRoute: ServicesRouteWithChildren,
+  SimulatorRoute: SimulatorRoute,
   StagingRoute: StagingRoute,
   StudioRoute: StudioRoute,
   GardenIdRoute: GardenIdRoute,

@@ -31,6 +31,7 @@ The practice works in Toronto, North York, Markham, Richmond Hill, Vaughan, Auro
 
 ## Optional
 
+- [Sell & Invest vs. Hold & Rent simulator](https://jennybu.ca/simulator): Compare selling and investing the proceeds with holding and renting, using your own price, mortgage, and return assumptions.
 - [Home](https://jennybu.ca/)
 - [All services](https://jennybu.ca/services)
 - [Sitemap](https://jennybu.ca/sitemap.xml)

@@ -1,6 +1,6 @@
 ## Jenny Bu site — owner notes
 
-- Structure: `/` (Hero, Approach, Services, Where, Selected work ×6, Staging & a listing, FAQ, Property advisory, Contact CTA), `/services` and `/services/$slug`, `/staging`, `/listings/$mls`, `/work/$id`, `/contact`. Legacy `/garden/*` and `/inquire` 301-redirect. `/studio` is an unlinked, `noindex` owner editor and is disallowed in `robots.txt`.
+- Structure: `/` (Hero, Approach, Services, Where, Selected work ×6, Staging & a listing, FAQ, Property advisory, Contact CTA), `/services` and `/services/$slug`, `/staging`, `/listings/$mls`, `/work/$id`, `/contact`, `/simulator` (unlinked sell-vs-rent net-equity tool; public, generic defaults only). Legacy `/garden/*` and `/inquire` 301-redirect. `/studio` is an unlinked, `noindex` owner editor and is disallowed in `robots.txt`.
 - Staging photos in `public/images/staging/` are stand-ins. Replace them when real rooms are photographed. The Buttonville aerial is `public/images/listings/n14119300-aerial.webp`.
 - Contact mail uses subject `Northyard inquiry — {type}` so the inbox can be searched. Types include interior staging and a house for sale.
 - Crawl files: `public/robots.txt` (AI crawlers allowed; `/studio` disallowed), `public/llms.txt` (https://jennybu.ca/llms.txt), `public/sitemap.xml` (https://jennybu.ca/sitemap.xml). Submit the sitemap in Google Search Console. If Cloudflare “Block AI bots” is on, turn it off — it blocks crawlers before robots.txt is read.
