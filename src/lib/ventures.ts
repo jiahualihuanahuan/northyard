@@ -45,6 +45,8 @@ export type ListingFact = { label: T; value: T };
 
 export type Listing = {
   mls: string;
+  /** Sale price or monthly rent, as shown on the page. */
+  intent: "sale" | "lease";
   price: string;
   priceValue: number;
   address: string;
@@ -54,6 +56,9 @@ export type Listing = {
   area: T;
   image: string;
   alt: T;
+  /** Measured plan, when the listing publishes one. Not a photograph of the unit. */
+  plan?: string;
+  planAlt?: T;
   summary: T;
   body: T[];
   facts: ListingFact[];
@@ -64,6 +69,7 @@ export type Listing = {
 export const LISTINGS: Listing[] = [
   {
     mls: "N14119300",
+    intent: "sale",
     price: "$1,699,000",
     priceValue: 1699000,
     address: "45 John Button Boulevard",
@@ -123,6 +129,71 @@ export const LISTINGS: Listing[] = [
       "École élémentaire catholique Marguerite-Bourgeoys",
     ],
     listed: "2026-10-27",
+  },
+  {
+    mls: "W14222800",
+    intent: "lease",
+    price: "$2,400 / month",
+    priceValue: 2400,
+    address: "816-1060 Sheppard Avenue West",
+    city: "Toronto",
+    region: "ON",
+    postal: "M3J 0G7",
+    area: { en: "North York, York University Heights", zh: "北约克 York University Heights" },
+    image: "/images/listings/w14222800-building.webp",
+    alt: {
+      en: "The Metropolis at Metro Place building at 1060 Sheppard Avenue West",
+      zh: "1060 Sheppard Avenue West 的大都会 Metro Place",
+    },
+    plan: "/images/listings/w14222800-plan.webp",
+    planAlt: {
+      en: "Floor plan for the 1-bedroom plus den, about 670 square feet, with an 80 square foot balcony",
+      zh: "一卧加书房户型图，约 670 平方英尺，阳台约 80 平方英尺",
+    },
+    summary: {
+      en: "A 1-bedroom plus den at Metropolis at Metro Place. About 670 square feet, a balcony, one underground parking space, and a locker. Available January 1, 2027.",
+      zh: "大都会 Metro Place 的一卧加书房。约 670 平方英尺，带阳台、一个地下车位和储物柜。2027 年 1 月 1 日起可入住。",
+    },
+    body: [
+      {
+        en: "The layout is a living and dining room, a kitchen with a breakfast bar, a primary bedroom with a walk-in closet, a four-piece bathroom, and a separate den that can be an office. Laundry is in the unit. The exposure is south. It is unfurnished.",
+        zh: "格局是客餐厅、带早餐吧的厨房、带步入式衣橱的主卧、一套四件套卫生间，以及一间可作书房的独立 den。室内有洗衣。朝南。不带家具。",
+      },
+      {
+        en: "The suite is about 670 square feet, within the listing range of 600 to 699, plus a balcony of about 80 square feet. One underground parking space and an owned locker are included. The tenant pays hydro. Water is included. Pets are not allowed. The term on the listing is 12 months. A rental application, credit check, employment letter, and references are required.",
+        zh: "套内约 670 平方英尺（挂牌区间 600 至 699），阳台约 80 平方英尺。含一个地下车位和一个自有储物柜。租客付电费，水费包含在内。不可养宠物。挂牌租期 12 个月。需要租赁申请、信用检查、在职证明和推荐人。",
+      },
+      {
+        en: "The building has a concierge, an exercise room, an indoor pool, a sauna, a party room, visitor parking, and guest suites. Sheppard West station is a short walk. Allen Road and Highway 401 are close. The cross street is Sheppard and Allen Road.",
+        zh: "楼内有礼宾、健身房、室内泳池、桑拿、宴会厅、访客车位和客房。步行可到 Sheppard West 地铁站。离 Allen Road 和 401 很近。路口是 Sheppard 与 Allen Road。",
+      },
+    ],
+    facts: [
+      { label: { en: "Rent", zh: "租金" }, value: { en: "$2,400 / month", zh: "每月 $2,400" } },
+      { label: { en: "Status", zh: "状态" }, value: { en: "For lease", zh: "出租" } },
+      { label: { en: "Available", zh: "可入住" }, value: { en: "January 1, 2027", zh: "2027 年 1 月 1 日" } },
+      { label: { en: "Term", zh: "租期" }, value: { en: "12 months", zh: "12 个月" } },
+      { label: { en: "Type", zh: "类型" }, value: { en: "Condo apartment", zh: "公寓" } },
+      { label: { en: "Bedrooms", zh: "卧室" }, value: { en: "1 + den", zh: "1 卧 + 书房" } },
+      { label: { en: "Bathrooms", zh: "卫生间" }, value: { en: "1", zh: "1" } },
+      {
+        label: { en: "Size", zh: "面积" },
+        value: { en: "About 670 sq ft, plus an 80 sq ft balcony", zh: "约 670 平方英尺，另加 80 平方英尺阳台" },
+      },
+      { label: { en: "Exposure", zh: "朝向" }, value: { en: "South", zh: "南" } },
+      { label: { en: "Parking", zh: "车位" }, value: { en: "1, underground", zh: "1 个，地下" } },
+      { label: { en: "Locker", zh: "储物柜" }, value: { en: "Owned", zh: "自有" } },
+      { label: { en: "Laundry", zh: "洗衣" }, value: { en: "Washer and dryer in the unit", zh: "室内洗衣机和烘干机" } },
+      {
+        label: { en: "Utilities", zh: "水电" },
+        value: { en: "Tenant pays hydro. Water included.", zh: "租客付电费。水费包含。" },
+      },
+      { label: { en: "Pets", zh: "宠物" }, value: { en: "Not allowed", zh: "不可" } },
+      { label: { en: "Furnished", zh: "家具" }, value: { en: "No", zh: "无" } },
+      { label: { en: "MLS", zh: "MLS" }, value: { en: "W14222800", zh: "W14222800" } },
+    ],
+    schools: [],
+    listed: "2026-12-01",
   },
 ];
 

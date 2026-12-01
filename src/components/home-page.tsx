@@ -187,14 +187,13 @@ function SelectedWork() {
 
 function Also() {
   const { t, tx } = useSite();
-  const listing = LISTINGS[0];
   const photo = STAGING.images[0];
   return (
     <section id="also" className={`border-t border-line py-24 md:py-32 ${PAD}`}>
       <h2 className="display max-w-3xl text-4xl md:text-6xl">
-        {tx("房子里面，和在卖的房子。", "Inside the house, and the house itself.")}
+        {tx("房子里面，在卖的，和在租的。", "Inside the house, for sale, and for lease.")}
       </h2>
-      <div className="mt-16 grid gap-16 md:grid-cols-2">
+      <div className="mt-16 grid gap-16 md:grid-cols-2 lg:grid-cols-3">
         <article>
           <Link to="/staging" className="group block">
             <Frame src={photo.src} alt={t(photo.alt)} className="aspect-3/2" />
@@ -207,21 +206,26 @@ function Also() {
             </span>
           </Link>
         </article>
-        <article>
-          <Link to="/listings/$mls" params={{ mls: listing.mls }} className="group block">
-            <Frame src={listing.image} alt={t(listing.alt)} className="aspect-3/2" />
-            <p className="eyebrow mt-5 text-muted">{tx("在售", "For sale")}</p>
-            <h3 className="display mt-3 text-3xl">{listing.address}</h3>
-            <p className="mt-3 text-sm leading-6 text-muted">
-              {t(listing.area)} · {listing.price}
-            </p>
-            <p className="mt-2 text-sm leading-6 text-muted">{t(listing.summary)}</p>
-            <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm">
-              {tx("看这套房", "See the house")}
-              <ArrowUpRight className={ARROW} />
-            </span>
-          </Link>
-        </article>
+        {LISTINGS.map((listing) => {
+          const lease = listing.intent === "lease";
+          return (
+            <article key={listing.mls}>
+              <Link to="/listings/$mls" params={{ mls: listing.mls }} className="group block">
+                <Frame src={listing.image} alt={t(listing.alt)} className="aspect-3/2" />
+                <p className="eyebrow mt-5 text-muted">{lease ? tx("出租", "For lease") : tx("在售", "For sale")}</p>
+                <h3 className="display mt-3 text-3xl">{listing.address}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">
+                  {t(listing.area)} · {listing.price}
+                </p>
+                <p className="mt-2 text-sm leading-6 text-muted">{t(listing.summary)}</p>
+                <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm">
+                  {lease ? tx("看这套出租", "See the rental") : tx("看这套房", "See the house")}
+                  <ArrowUpRight className={ARROW} />
+                </span>
+              </Link>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

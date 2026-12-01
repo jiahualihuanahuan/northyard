@@ -20,6 +20,7 @@ const TYPES = [
   { id: "advisory", label: { en: "Property advisory", zh: "地产顾问" } },
   { id: "staging", label: { en: "Interior staging", zh: "室内陈设" } },
   { id: "listing", label: { en: "A house for sale", zh: "在售房屋" } },
+  { id: "lease", label: { en: "A condo for lease", zh: "在租公寓" } },
 ] as const satisfies readonly { id: string; label: T }[];
 
 type TypeId = (typeof TYPES)[number]["id"];

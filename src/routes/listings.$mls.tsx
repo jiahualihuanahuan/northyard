@@ -28,6 +28,7 @@ function ListingPage() {
   const { mls } = Route.useParams();
   const listing = getListing(mls) ?? LISTINGS[0];
   const { t, tx } = useSite();
+  const lease = listing.intent === "lease";
   const url = `${SITE_URL}/listings/${listing.mls}`;
   return (
     <Page>
@@ -49,18 +50,31 @@ function ListingPage() {
             addressCountry: "CA",
           },
           identifier: { "@type": "PropertyValue", name: "MLS", value: listing.mls },
-          offers: {
-            "@type": "Offer",
-            price: listing.priceValue,
-            priceCurrency: "CAD",
-            url,
-          },
+          offers: lease
+            ? {
+                "@type": "Offer",
+                price: listing.priceValue,
+                priceCurrency: "CAD",
+                url,
+                priceSpecification: {
+                  "@type": "UnitPriceSpecification",
+                  price: listing.priceValue,
+                  priceCurrency: "CAD",
+                  unitText: "MONTH",
+                },
+              }
+            : {
+                "@type": "Offer",
+                price: listing.priceValue,
+                priceCurrency: "CAD",
+                url,
+              },
         }}
       />
       <JsonLd
         data={breadcrumbLd([
           { name: "Jenny Bu", path: "/" },
-          { name: "For sale", path: "/#also" },
+          { name: lease ? "For lease" : "For sale", path: "/#also" },
           { name: listing.address, path: `/listings/${listing.mls}` },
         ])}
       />
@@ -70,7 +84,7 @@ function ListingPage() {
           <div className="md:col-span-6">
             <p className="eyebrow text-muted">
               <Link to="/" hash="also" className="hover:text-ink">
-                {tx("在售", "For sale")}
+                {lease ? tx("出租", "For lease") : tx("在售", "For sale")}
               </Link>
             </p>
             <h1 className="display mt-4 text-4xl md:text-6xl">{listing.address}</h1>
@@ -84,10 +98,13 @@ function ListingPage() {
             <p className="text-base leading-7 text-muted">{t(listing.summary)}</p>
             <Link
               to="/contact"
-              search={{ type: "listing", about: `${listing.address}, MLS ${listing.mls}` }}
+              search={{
+                type: lease ? "lease" : "listing",
+                about: `${listing.address}, MLS ${listing.mls}`,
+              }}
               className="group mt-8 inline-flex min-h-11 items-center gap-2 text-sm"
             >
-              {tx("问这套房", "Ask about this house")}
+              {lease ? tx("问这套出租", "Ask about this rental") : tx("问这套房", "Ask about this house")}
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
@@ -107,18 +124,43 @@ function ListingPage() {
                 {t(paragraph)}
               </p>
             ))}
-            <p className="mt-8 text-sm leading-6 text-muted">
-              {tx("挂牌上的学校：", "Schools named on the listing: ")}
-              {listing.schools.join(", ")}.
-            </p>
+            {listing.schools.length > 0 ? (
+              <p className="mt-8 text-sm leading-6 text-muted">
+                {tx("挂牌上的学校：", "Schools named on the listing: ")}
+                {listing.schools.join(", ")}.
+              </p>
+            ) : null}
             <p className="mt-6 text-sm leading-6 text-muted">
-              {tx(
-                "数字来自公开挂牌，出价前请再确认。这不是估价。",
-                "Figures are from the public listing. Confirm them before an offer. This is not an appraisal.",
-              )}
+              {lease
+                ? tx(
+                    "数字来自公开挂牌，申请前请再确认。这不是租赁合同。",
+                    "Figures are from the public listing. Confirm them before you apply. This is not a lease.",
+                  )
+                : tx(
+                    "数字来自公开挂牌，出价前请再确认。这不是估价。",
+                    "Figures are from the public listing. Confirm them before an offer. This is not an appraisal.",
+                  )}
             </p>
           </div>
         </section>
+        {listing.plan && listing.planAlt ? (
+          <section className="border-t border-line px-5 py-16 md:px-8 lg:px-12">
+            <p className="eyebrow text-muted">{tx("户型图", "Floor plan")}</p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
+              {tx(
+                "这是挂牌上的户型图，不是这套房子的实拍。",
+                "This is the floor plan from the listing, not a photograph of the suite.",
+              )}
+            </p>
+            <img
+              src={listing.plan}
+              alt={t(listing.planAlt)}
+              width={1170}
+              height={1591}
+              className="mt-8 w-full max-w-xl bg-panel"
+            />
+          </section>
+        ) : null}
       </main>
     </Page>
   );
