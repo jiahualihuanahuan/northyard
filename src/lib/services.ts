@@ -171,14 +171,14 @@ export const SERVICES: ServicePage[] = [
   {
     slug: "property-advisory",
     nav: { en: "Property advisory", zh: "地产顾问" },
-    title: "Landscape Advice Before You Buy or Sell — Toronto",
+    title: "Buying or Selling, and the Lot — Jenny Bu",
     description:
-      "Before a purchase or a listing in Toronto and York Region, a landscape read of what the lot can become and what the grounds are worth to the next owner.",
-    eyebrow: { en: "Property advisory", zh: "地产顾问" },
+      "Jenny Bu is a real estate agent and landscape designer. Before a purchase or a listing in Toronto and York Region, a read of what the lot can become.",
+    eyebrow: { en: "The lot", zh: "这块地" },
     headline: { en: "See the land before you buy or list.", zh: "买或卖之前，先看懂这块地。" },
     lead: {
-      en: "A house listing rarely explains the lot. Advisory is a landscape read before a purchase or a sale in Toronto and York Region: what the grounds could become, and what they are worth to the next owner.",
-      zh: "房源很少解释地本身。顾问服务是在多伦多与约克区购买或出售之前，用景观的方式读这块地：庭院能变成什么，以及对下一位业主值什么。",
+      en: "Jenny Bu is a real estate agent and a landscape designer. This part of the work is the lot: what the grounds could become, and what they are worth to the next owner. It is not a home inspection and not an appraisal.",
+      zh: "Jenny Bu 是地产经纪，也是景观设计师。这一部分看的是地：庭院能变成什么，以及对下一位业主值什么。不是验房，也不是估价。",
     },
     paragraphs: [
       {
@@ -221,31 +221,31 @@ export const SERVICES: ServicePage[] = [
 
 export const HOME_FAQS: Faq[] = [
   {
-    q: { en: "Where do you work?", zh: "在哪些地方做项目？" },
+    q: { en: "Are you a real estate agent?", zh: "你是地产经纪吗？" },
+    a: {
+      en: "Yes. Jenny Bu is a real estate agent and a landscape designer, working with homes in Toronto and York Region. The listings on this site are current public listings. The landscape projects are completed builds.",
+      zh: "是。Jenny Bu 是地产经纪，也是景观设计师，服务多伦多与约克区的住宅。本站房源是当前的公开挂牌。景观项目是已完工的作品。",
+    },
+  },
+  {
+    q: { en: "Where do you work?", zh: "在哪些地方工作？" },
     a: {
       en: `Homes across Toronto and York Region, including ${AREAS}.`,
       zh: "多伦多与约克区的住宅，包括北约克、万锦、列治文山、旺市、奥罗拉和索恩希尔。",
     },
   },
   {
-    q: { en: "What do you design?", zh: "设计哪些内容？" },
+    q: { en: "Can you help buy, sell or lease?", zh: "可以帮忙买、卖或租吗？" },
     a: {
-      en: "Whole properties, and the parts people actually use: pools and spas, terraces, outdoor kitchens, fire pits, entries, planting and lighting. Every project shown on this site is a completed build.",
-      zh: "整块地，以及人真正会用的部分：泳池与按摩池、露台、户外厨房、火炉、入口、种植和灯光。本站展示的都是已完工项目。",
+      en: "Yes. Ask about a listing on this site, or about a house you want to buy, sell or lease. Landscape design is a separate conversation about the grounds.",
+      zh: "可以。可以问本站的一套房源，也可以问你想买、想卖或想租的房子。景观设计是关于庭院的另一次谈话。",
     },
   },
   {
-    q: { en: "Can you look at a house before we buy or sell?", zh: "买房或卖房前可以先看地吗？" },
+    q: { en: "What do you design?", zh: "景观设计哪些内容？" },
     a: {
-      en: "Yes. Advisory is a read of the lot: what the grounds could become, and what they are worth to the next owner. It is not staging and not an appraisal.",
-      zh: "可以。顾问是在读这块地：庭院能变成什么，以及对下一位业主值什么。不是软装，也不是估价。",
-    },
-  },
-  {
-    q: { en: "How does a project start?", zh: "项目怎么开始？" },
-    a: {
-      en: "Send a note with the area and the kind of work. We reply to arrange a first conversation. There is no online quote — the lot has to be seen.",
-      zh: "留下区域和项目类型。我们会回复并安排第一次沟通。没有在线报价，地必须看到。",
+      en: "Whole properties, and the parts people actually use: pools and spas, terraces, outdoor kitchens, fire pits, entries, planting and lighting. Every landscape project shown here is a completed build.",
+      zh: "整块地，以及人真正会用的部分：泳池与按摩池、露台、户外厨房、火炉、入口、种植和灯光。这里展示的景观项目都是已完工的。",
     },
   },
   {

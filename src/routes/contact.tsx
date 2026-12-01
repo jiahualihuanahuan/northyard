@@ -13,14 +13,14 @@ const AREAS = [
 ] as const satisfies readonly { id: string; label: T }[];
 
 const TYPES = [
+  { id: "listing", label: { en: "A house for sale", zh: "在售房屋" } },
+  { id: "lease", label: { en: "A condo for lease", zh: "在租公寓" } },
+  { id: "advisory", label: { en: "Buying or selling", zh: "买房或卖房" } },
+  { id: "full", label: { en: "Landscape, full property", zh: "景观，整体庭院" } },
   { id: "pool", label: { en: "Pool & water", zh: "泳池与水景" } },
   { id: "terrace", label: { en: "Terrace & outdoor kitchen", zh: "露台与户外厨房" } },
   { id: "entry", label: { en: "Entry & driveway", zh: "入口与车道" } },
-  { id: "full", label: { en: "Full property", zh: "整体庭院" } },
-  { id: "advisory", label: { en: "Property advisory", zh: "地产顾问" } },
   { id: "staging", label: { en: "Interior staging", zh: "室内陈设" } },
-  { id: "listing", label: { en: "A house for sale", zh: "在售房屋" } },
-  { id: "lease", label: { en: "A condo for lease", zh: "在租公寓" } },
 ] as const satisfies readonly { id: string; label: T }[];
 
 type TypeId = (typeof TYPES)[number]["id"];
@@ -33,9 +33,9 @@ export const Route = createFileRoute("/contact")({
   },
   head: () =>
     pageHead({
-      title: "Contact Jenny Bu — Landscape Projects in Toronto & York Region",
+      title: "Contact Jenny Bu — Real Estate and Landscape",
       description:
-        "Start a landscape project or ask about property advisory. Homes in Toronto, Markham, Richmond Hill, Vaughan, Aurora and the rest of York Region.",
+        "Jenny Bu is a real estate agent and landscape designer. Ask about a listing, a purchase or a lease, or a landscape project in Toronto and York Region.",
       path: "/contact",
     }),
   component: ContactPage,
@@ -59,7 +59,7 @@ function ContactPage() {
   const [name, setName] = useState("");
   const [reach, setReach] = useState("");
   const [area, setArea] = useState<string>("toronto");
-  const [type, setType] = useState<string>(search.type ?? "full");
+  const [type, setType] = useState<string>(search.type ?? "listing");
   const [notes, setNotes] = useState(search.about ?? "");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [error, setError] = useState("");

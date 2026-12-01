@@ -74,7 +74,7 @@ function ListingPage() {
       <JsonLd
         data={breadcrumbLd([
           { name: "Jenny Bu", path: "/" },
-          { name: lease ? "For lease" : "For sale", path: "/#also" },
+          { name: lease ? "For lease" : "For sale", path: "/#listings" },
           { name: listing.address, path: `/listings/${listing.mls}` },
         ])}
       />
@@ -83,7 +83,7 @@ function ListingPage() {
         <section className="grid gap-10 px-5 py-20 md:grid-cols-12 md:px-8 lg:px-12">
           <div className="md:col-span-6">
             <p className="eyebrow text-muted">
-              <Link to="/" hash="also" className="hover:text-ink">
+              <Link to="/" hash="listings" className="hover:text-ink">
                 {lease ? tx("出租", "For lease") : tx("在售", "For sale")}
               </Link>
             </p>

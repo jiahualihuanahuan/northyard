@@ -28,11 +28,12 @@ export function HomePage() {
     <Page overlay>
       <JsonLd data={faqLd(HOME_FAQS)} />
       <Hero />
+      <Listings />
       <Approach />
       <Services />
       <Where />
       <SelectedWork />
-      <Also />
+      <Staging />
       <Questions />
       <Advisory />
       <ContactCta />
@@ -66,9 +67,9 @@ function Hero() {
           <h1 className="display mt-4 text-5xl md:text-6xl lg:text-7xl">{t(hero.headline)}</h1>
           <p className="mt-5 max-w-lg text-base leading-7 text-on-photo/85">{t(hero.body)}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/contact" className="tap inline-flex min-h-11 items-center bg-accent px-6 text-sm text-accent-fg">
+            <a href="#listings" className="tap inline-flex min-h-11 items-center bg-accent px-6 text-sm text-accent-fg">
               {t(hero.primaryCta)}
-            </Link>
+            </a>
             <a href="#work" className="tap inline-flex min-h-11 items-center border px-6 text-sm line-soft">
               {t(hero.secondaryCta)}
             </a>
@@ -99,7 +100,7 @@ function Services() {
     <section id="services" className={`border-t border-line py-24 md:py-32 ${PAD}`}>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <h2 className="display max-w-3xl text-4xl md:text-6xl">
-          {tx("服务从整块地开始。", "The work starts with the whole lot.")}
+          {tx("景观从整块地开始。", "Landscape starts with the whole lot.")}
         </h2>
         <Link to="/services" className="group inline-flex min-h-11 items-center gap-2 text-sm">
           {tx("全部服务", "All services")}
@@ -185,27 +186,18 @@ function SelectedWork() {
   );
 }
 
-function Also() {
+function Listings() {
   const { t, tx } = useSite();
-  const photo = STAGING.images[0];
   return (
-    <section id="also" className={`border-t border-line py-24 md:py-32 ${PAD}`}>
-      <h2 className="display max-w-3xl text-4xl md:text-6xl">
-        {tx("房子里面，在卖的，和在租的。", "Inside the house, for sale, and for lease.")}
-      </h2>
-      <div className="mt-16 grid gap-16 md:grid-cols-2 lg:grid-cols-3">
-        <article>
-          <Link to="/staging" className="group block">
-            <Frame src={photo.src} alt={t(photo.alt)} className="aspect-3/2" />
-            <p className="eyebrow mt-5 text-muted">{t(STAGING.nav)}</p>
-            <h3 className="display mt-3 text-3xl">{t(STAGING.headline)}</h3>
-            <p className="mt-3 text-sm leading-6 text-muted">{t(STAGING.card)}</p>
-            <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm">
-              {tx("再看几间", "See the rooms")}
-              <ArrowUpRight className={ARROW} />
-            </span>
-          </Link>
-        </article>
+    <section id="listings" className={`border-t border-line py-24 md:py-32 ${PAD}`}>
+      <h2 className="display max-w-3xl text-4xl md:text-6xl">{tx("在售与在租。", "For sale and for lease.")}</h2>
+      <p className="mt-6 max-w-xl text-base leading-7 text-muted">
+        {tx(
+          "当前公开挂牌。看房或问细节，直接联系。",
+          "Current public listings. Ask about a showing, or about a detail on the page.",
+        )}
+      </p>
+      <div className="mt-16 grid gap-16 md:grid-cols-2">
         {LISTINGS.map((listing) => {
           const lease = listing.intent === "lease";
           return (
@@ -231,6 +223,29 @@ function Also() {
   );
 }
 
+function Staging() {
+  const { t, tx } = useSite();
+  const photo = STAGING.images[0];
+  return (
+    <section id="staging" className={`border-t border-line py-24 md:py-32 ${PAD}`}>
+      <article className="grid items-center gap-10 md:grid-cols-12">
+        <Link to="/staging" className="group block md:col-span-6">
+          <Frame src={photo.src} alt={t(photo.alt)} className="aspect-3/2" />
+        </Link>
+        <div className="md:col-span-5 md:col-start-8">
+          <p className="eyebrow text-muted">{t(STAGING.nav)}</p>
+          <h2 className="display mt-4 text-3xl md:text-5xl">{t(STAGING.headline)}</h2>
+          <p className="mt-6 text-base leading-7 text-muted">{t(STAGING.card)}</p>
+          <Link to="/staging" className="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm">
+            {tx("再看几间", "See the rooms")}
+            <ArrowUpRight className={ARROW} />
+          </Link>
+        </div>
+      </article>
+    </section>
+  );
+}
+
 function Advisory() {
   const { content, t, tx } = useSite();
   const a = content.advisory;
@@ -239,7 +254,7 @@ function Advisory() {
     <section id="advisory" className={`grid items-center gap-10 border-t border-line py-24 md:grid-cols-12 md:py-32 ${PAD}`}>
       <Frame src={a.image} alt={t(a.alt)} className="aspect-3/2 md:col-span-6" />
       <div className="md:col-span-5 md:col-start-8">
-        <p className="eyebrow text-muted">{tx("地产顾问", "Property advisory")}</p>
+        <p className="eyebrow text-muted">{tx("这块地", "The lot")}</p>
         <h2 className="display mt-4 text-3xl md:text-5xl">{t(a.headline)}</h2>
         <p className="mt-6 text-base leading-7 text-muted">{t(a.body)}</p>
         <Link to="/contact" search={{ type: "advisory" }} className="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm">

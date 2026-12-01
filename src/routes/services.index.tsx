@@ -8,8 +8,8 @@ import { useSite } from "@/lib/site";
 export const Route = createFileRoute("/services/")({
   head: () =>
     pageHead({
-      title: "Landscape Services in Toronto & York Region — Jenny Bu",
-      description: `Landscape design, pools and water, outdoor kitchens and property advisory for homes in ${AREAS}.`,
+      title: "Landscape Design — Jenny Bu, Real Estate and Landscape",
+      description: `Landscape design by Jenny Bu, alongside her real estate practice. Pools, terraces and outdoor kitchens for homes in ${AREAS}.`,
       path: "/services",
     }),
   component: ServicesIndex,
@@ -20,9 +20,9 @@ function ServicesIndex() {
   return (
     <Page>
       <main className="px-5 pt-28 pb-24 md:px-8 lg:px-12">
-        <p className="eyebrow text-muted">{tx("服务", "Services")}</p>
+        <p className="eyebrow text-muted">{tx("景观", "Landscape")}</p>
         <h1 className="display mt-4 max-w-4xl text-5xl md:text-7xl">
-          {tx("四件事，都落在同一块地上。", "Four kinds of work, one property.")}
+          {tx("庭院这一面。", "The landscape side.")}
         </h1>
         <p className="mt-6 max-w-xl text-base leading-7 text-muted">
           {tx(

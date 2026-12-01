@@ -4,12 +4,12 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useSite } from "@/lib/site";
+import { LISTINGS } from "@/lib/ventures";
 
 const LINKS = [
-  { id: "work", zh: "作品", en: "Work" },
-  { id: "also", zh: "陈设与房源", en: "Also" },
+  { id: "listings", zh: "房源", en: "Listings" },
+  { id: "work", zh: "景观", en: "Landscape" },
   { id: "approach", zh: "理念", en: "Approach" },
-  { id: "advisory", zh: "地产顾问", en: "Advisory" },
 ] as const;
 
 export function Nav({ overlay = false }: { overlay?: boolean }) {
@@ -176,7 +176,18 @@ export function Footer() {
           <ContactLinks />
         </div>
         <div className="flex flex-col items-start gap-1 text-sm">
-          <p className="eyebrow text-muted">{tx("服务", "Services")}</p>
+          <p className="eyebrow text-muted">{tx("房源", "Listings")}</p>
+          {LISTINGS.map((listing) => (
+            <Link
+              key={listing.mls}
+              to="/listings/$mls"
+              params={{ mls: listing.mls }}
+              className="inline-flex min-h-11 items-center"
+            >
+              {listing.address}
+            </Link>
+          ))}
+          <p className="eyebrow mt-6 text-muted">{tx("景观", "Landscape")}</p>
           <Link to="/services/$slug" params={{ slug: "landscape-design" }} className="inline-flex min-h-11 items-center">
             {tx("景观设计", "Landscape design")}
           </Link>
@@ -186,17 +197,8 @@ export function Footer() {
           <Link to="/services/$slug" params={{ slug: "outdoor-living" }} className="inline-flex min-h-11 items-center">
             {tx("露台与厨房", "Terraces and kitchens")}
           </Link>
-          <Link to="/services/$slug" params={{ slug: "property-advisory" }} className="inline-flex min-h-11 items-center">
-            {tx("地产顾问", "Property advisory")}
-          </Link>
           <Link to="/staging" className="inline-flex min-h-11 items-center">
             {tx("室内陈设", "Interior staging")}
-          </Link>
-          <Link to="/listings/$mls" params={{ mls: "N14119300" }} className="inline-flex min-h-11 items-center">
-            {tx("在售房屋", "A house for sale")}
-          </Link>
-          <Link to="/listings/$mls" params={{ mls: "W14222800" }} className="inline-flex min-h-11 items-center">
-            {tx("在租公寓", "A condo for lease")}
           </Link>
         </div>
       </div>

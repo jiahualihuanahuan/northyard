@@ -37,7 +37,7 @@ export type SiteContent = {
   contactPage: { image: string; intro: T };
 };
 
-export const CONTENT_KEY = "northyard-content-v4";
+export const CONTENT_KEY = "northyard-content-v5";
 export const THEME_KEY = "northyard-theme";
 export const LANG_KEY = "northyard-lang";
 export const SITE_URL = "https://jennybu.ca";
@@ -82,31 +82,31 @@ const ALT = {
 export const DEFAULT_CONTENT: SiteContent = {
   brandZh: "Jenny Bu",
   brandEn: "Jenny Bu",
-  tagline: { en: "Landscape architecture and outdoor living", zh: "景观设计 · 户外生活空间" },
+  tagline: { en: "Real estate agent and landscape designer", zh: "地产经纪 · 景观设计师" },
   email: "askjennybu@gmail.com",
   phone: "647-879-1206",
   city: { en: "Toronto · York Region", zh: "多伦多 · 约克区" },
   hero: {
     image: IMAGES.sunset,
     alt: ALT.sunset,
-    headline: { en: "Landscapes designed to be lived in.", zh: "为生活而设计的景观。" },
+    headline: { en: "Homes in Toronto and York Region.", zh: "多伦多与约克区的房子。" },
     body: {
-      en: "Landscape architecture and outdoor living for homes across Toronto and York Region: pools, terraces, outdoor kitchens and lit entries, designed as one.",
-      zh: "服务多伦多与约克区的住宅：泳池、露台、户外厨房、入口灯光，作为一个整体来设计。",
+      en: "Jenny Bu is a real estate agent and a landscape designer. Homes to buy or lease across Toronto and York Region, and the grounds around them: pools, terraces, entries and the rest of the lot.",
+      zh: "Jenny Bu 是地产经纪，也是景观设计师。多伦多与约克区可买、可租的房子，以及房子周围的地：泳池、露台、入口，和整块地。",
     },
-    primaryCta: { en: "Start a project", zh: "开始一个项目" },
-    secondaryCta: { en: "View the work", zh: "查看作品" },
+    primaryCta: { en: "See the listings", zh: "查看房源" },
+    secondaryCta: { en: "Landscape work", zh: "景观作品" },
   },
   approach: {
     image: IMAGES.estate,
     alt: ALT.estate,
-    headline: { en: "One property, one design.", zh: "一块地，一套设计。" },
+    headline: { en: "The house, and the land around it.", zh: "房子，和房子周围的地。" },
     body: {
-      en: "The drive, the entry, the terrace and the pool are a single sequence, not a list of features added one at a time. We plan how the land is walked, where people gather, and how it reads from the street to the back fence, then carry that through materials, planting and light.",
-      zh: "车道、入口、露台、泳池是一条连贯的动线，而不是一件件堆上去的设施。我们先规划人怎么走、在哪里停留、从街口到后院怎样被看见，再把这个思路贯穿到材料、种植和灯光里。",
+      en: "Buying, selling or leasing starts with the house. The lot is the other half of the same decision: how you arrive, where people sit outside, and what the grounds are worth to the next owner. Landscape design is the other side of the practice.",
+      zh: "买、卖或租，先看这栋房子。地是同一件事的另一半：怎么到达、人在外面坐在哪里、庭院对下一位业主值什么。景观设计是这项工作的另一面。",
     },
   },
-  workSection: { headline: { en: "Selected work: completed projects", zh: "精选作品 · 已完工项目" } },
+  workSection: { headline: { en: "Landscape work, completed", zh: "景观作品 · 已完工" } },
   work: [
     {
       id: "sunset-pool",
@@ -213,18 +213,18 @@ export const DEFAULT_CONTENT: SiteContent = {
   contactCta: {
     image: IMAGES.nightPool,
     alt: ALT.nightPool,
-    headline: { en: "Let's talk about your property.", zh: "聊聊你的房子。" },
+    headline: { en: "Let's talk about the house.", zh: "聊聊这套房。" },
     body: {
-      en: "Tell us about your home and what you'd like the outdoors to do. We'll reply to arrange a first conversation.",
-      zh: "告诉我们你的住宅情况，以及你希望户外空间带来什么，我们会回复并安排初次沟通。",
+      en: "Buying, selling, leasing, or what the yard should do. Send a note and we'll reply to arrange a first conversation.",
+      zh: "买、卖、租，或者院子要怎么用。留下信息，我们会回复并安排第一次沟通。",
     },
-    cta: { en: "Start a project", zh: "开始一个项目" },
+    cta: { en: "Contact Jenny", zh: "联系 Jenny" },
   },
   contactPage: {
     image: IMAGES.pergola,
     intro: {
-      en: "A few details help us prepare for the first conversation.",
-      zh: "留下几项基本信息，方便我们为第一次沟通做准备。",
+      en: "A house to buy or lease, or a yard to design. A few details are enough to start.",
+      zh: "要买或租的房子，或者要设计的院子。留下几项信息就可以开始。",
     },
   },
 };
